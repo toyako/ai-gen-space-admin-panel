@@ -1,10 +1,10 @@
-import type { RouteRecordRaw } from "vue-router"
-import { createRouter } from "vue-router"
-import { routerConfig } from "@/router/config"
-import { registerNavigationGuard } from "@/router/guard"
-import { flatMultiLevelRoutes } from "./helper"
+import type { RouteRecordRaw } from "vue-router";
+import { createRouter } from "vue-router";
+import { routerConfig } from "@/router/config";
+import { registerNavigationGuard } from "@/router/guard";
+import { flatMultiLevelRoutes } from "./helper";
 
-const Layouts = () => import("@/layouts/index.vue")
+const Layouts = () => import("@/layouts/index.vue");
 
 /**
  * @name 常驻路由
@@ -15,36 +15,36 @@ export const constantRoutes: RouteRecordRaw[] = [
     path: "/redirect",
     component: Layouts,
     meta: {
-      hidden: true
+      hidden: true,
     },
     children: [
       {
         path: ":path(.*)",
-        component: () => import("@/pages/redirect/index.vue")
-      }
-    ]
+        component: () => import("@/pages/redirect/index.vue"),
+      },
+    ],
   },
   {
     path: "/403",
     component: () => import("@/pages/error/403.vue"),
     meta: {
-      hidden: true
-    }
+      hidden: true,
+    },
   },
   {
     path: "/404",
     component: () => import("@/pages/error/404.vue"),
     meta: {
-      hidden: true
+      hidden: true,
     },
-    alias: "/:pathMatch(.*)*"
+    alias: "/:pathMatch(.*)*",
   },
   {
     path: "/login",
     component: () => import("@/pages/login/index.vue"),
     meta: {
-      hidden: true
-    }
+      hidden: true,
+    },
   },
   {
     path: "/",
@@ -58,10 +58,10 @@ export const constantRoutes: RouteRecordRaw[] = [
         meta: {
           title: "首页",
           svgIcon: "dashboard",
-          affix: true
-        }
-      }
-    ]
+          affix: true,
+        },
+      },
+    ],
   },
   {
     path: "/demo",
@@ -70,7 +70,7 @@ export const constantRoutes: RouteRecordRaw[] = [
     name: "Demo",
     meta: {
       title: "示例集合",
-      elIcon: "DataBoard"
+      elIcon: "DataBoard",
     },
     children: [
       {
@@ -78,8 +78,8 @@ export const constantRoutes: RouteRecordRaw[] = [
         component: () => import("@/pages/demo/unocss/index.vue"),
         name: "UnoCSS",
         meta: {
-          title: "UnoCSS"
-        }
+          title: "UnoCSS",
+        },
       },
       {
         path: "element-plus",
@@ -87,8 +87,8 @@ export const constantRoutes: RouteRecordRaw[] = [
         name: "ElementPlus",
         meta: {
           title: "Element Plus",
-          keepAlive: true
-        }
+          keepAlive: true,
+        },
       },
       {
         path: "vxe-table",
@@ -96,8 +96,8 @@ export const constantRoutes: RouteRecordRaw[] = [
         name: "VxeTable",
         meta: {
           title: "Vxe Table",
-          keepAlive: true
-        }
+          keepAlive: true,
+        },
       },
       {
         path: "level2",
@@ -106,7 +106,7 @@ export const constantRoutes: RouteRecordRaw[] = [
         name: "Level2",
         meta: {
           title: "二级路由",
-          alwaysShow: true
+          alwaysShow: true,
         },
         children: [
           {
@@ -115,52 +115,139 @@ export const constantRoutes: RouteRecordRaw[] = [
             name: "Level3",
             meta: {
               title: "三级路由",
-              keepAlive: true
-            }
-          }
-        ]
+              keepAlive: true,
+            },
+          },
+        ],
       },
       {
         path: "composable-demo",
         redirect: "/demo/composable-demo/use-fetch-select",
         name: "ComposableDemo",
         meta: {
-          title: "组合式函数"
+          title: "组合式函数",
         },
         children: [
           {
             path: "use-fetch-select",
-            component: () => import("@/pages/demo/composable-demo/use-fetch-select.vue"),
+            component: () =>
+              import("@/pages/demo/composable-demo/use-fetch-select.vue"),
             name: "UseFetchSelect",
             meta: {
-              title: "useFetchSelect"
-            }
+              title: "useFetchSelect",
+            },
           },
           {
             path: "use-fullscreen-loading",
-            component: () => import("@/pages/demo/composable-demo/use-fullscreen-loading.vue"),
+            component: () =>
+              import("@/pages/demo/composable-demo/use-fullscreen-loading.vue"),
             name: "UseFullscreenLoading",
             meta: {
-              title: "useFullscreenLoading"
-            }
+              title: "useFullscreenLoading",
+            },
           },
           {
             path: "use-watermark",
-            component: () => import("@/pages/demo/composable-demo/use-watermark.vue"),
+            component: () =>
+              import("@/pages/demo/composable-demo/use-watermark.vue"),
             name: "UseWatermark",
             meta: {
-              title: "useWatermark"
-            }
-          }
-        ]
-      }
-    ]
+              title: "useWatermark",
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    path: "/aigen",
+    component: Layouts,
+    redirect: "/aigen/dashboard",
+    name: "AIGen",
+    meta: {
+      title: "AI 创作",
+      elIcon: "MagicStick",
+    },
+    children: [
+      {
+        path: "dashboard",
+        component: () => import("@/pages/aigen/dashboard/index.vue"),
+        name: "AIGenDashboard",
+        meta: {
+          title: "创作中心",
+        },
+      },
+      {
+        path: "liblib",
+        component: () => import("@/pages/aigen/liblib/index.vue"),
+        name: "AIGenLiblib",
+        meta: {
+          title: "素材库管理",
+        },
+      },
+      {
+        path: "media",
+        component: () => import("@/pages/aigen/media/index.vue"),
+        name: "AIGenMedia",
+        meta: {
+          title: "AI 生成",
+        },
+      },
+    ],
+  },
+  {
+    path: "/system",
+    component: Layouts,
+    redirect: "/system/users",
+    name: "System",
+    meta: {
+      title: "系统管理",
+      elIcon: "Setting",
+      roles: ["admin"],
+    },
+    children: [
+      {
+        path: "users",
+        component: () => import("@/pages/system/users/index.vue"),
+        name: "SystemUsers",
+        meta: {
+          title: "用户管理",
+          roles: ["admin"],
+        },
+      },
+      {
+        path: "profile",
+        component: () => import("@/pages/system/profile/index.vue"),
+        name: "SystemProfile",
+        meta: {
+          title: "个人中心",
+        },
+      },
+      {
+        path: "logs",
+        component: () => import("@/pages/system/logs/index.vue"),
+        name: "SystemLogs",
+        meta: {
+          title: "操作日志",
+          roles: ["admin"],
+        },
+      },
+      {
+        path: "settings",
+        component: () => import("@/pages/system/settings/index.vue"),
+        name: "SystemSettings",
+        meta: {
+          title: "系统设置",
+          roles: ["admin"],
+        },
+      },
+    ],
   },
   {
     path: "/link",
     meta: {
       title: "文档链接",
-      elIcon: "Link"
+      elIcon: "Link",
     },
     children: [
       {
@@ -168,20 +255,20 @@ export const constantRoutes: RouteRecordRaw[] = [
         component: () => {},
         name: "Link1",
         meta: {
-          title: "中文文档"
-        }
+          title: "中文文档",
+        },
       },
       {
         path: "https://juejin.cn/column/7207659644487139387",
         component: () => {},
         name: "Link2",
         meta: {
-          title: "新手教程"
-        }
-      }
-    ]
-  }
-]
+          title: "新手教程",
+        },
+      },
+    ],
+  },
+];
 
 /**
  * @name 动态路由
@@ -199,7 +286,7 @@ export const dynamicRoutes: RouteRecordRaw[] = [
       elIcon: "Lock",
       // 可以在根路由中设置角色
       roles: ["admin", "editor"],
-      alwaysShow: true
+      alwaysShow: true,
     },
     children: [
       {
@@ -209,8 +296,8 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         meta: {
           title: "页面级",
           // 或者在子路由中设置角色
-          roles: ["admin"]
-        }
+          roles: ["admin"],
+        },
       },
       {
         path: "button-level",
@@ -219,34 +306,36 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         meta: {
           title: "按钮级",
           // 如果未设置角色，则表示：该页面不需要权限，但会继承根路由的角色
-          roles: undefined
-        }
-      }
-    ]
-  }
-]
+          roles: undefined,
+        },
+      },
+    ],
+  },
+];
 
 /** 路由实例 */
 export const router = createRouter({
   history: routerConfig.history,
-  routes: routerConfig.thirdLevelRouteCache ? flatMultiLevelRoutes(constantRoutes) : constantRoutes
-})
+  routes: routerConfig.thirdLevelRouteCache
+    ? flatMultiLevelRoutes(constantRoutes)
+    : constantRoutes,
+});
 
 /** 重置路由 */
 export function resetRouter() {
   try {
     // 注意：所有动态路由路由必须带有 Name 属性，否则可能会不能完全重置干净
     router.getRoutes().forEach((route) => {
-      const { name, meta } = route
+      const { name, meta } = route;
       if (name && meta.roles?.length) {
-        router.hasRoute(name) && router.removeRoute(name)
+        router.hasRoute(name) && router.removeRoute(name);
       }
-    })
+    });
   } catch {
     // 强制刷新浏览器也行，只是交互体验不是很好
-    location.reload()
+    location.reload();
   }
 }
 
 // 注册路由导航守卫
-registerNavigationGuard(router)
+registerNavigationGuard(router);
